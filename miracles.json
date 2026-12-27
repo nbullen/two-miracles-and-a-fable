@@ -1,0 +1,617 @@
+[
+  {
+    "id": 1,
+    "ref": "Genesis 1:1",
+    "text": "In the beginning, God created the heavens and the earth."
+  },
+  {
+    "id": 2,
+    "ref": "Genesis 1:3–5",
+    "text": "Light appeared at God’s word before the sun and moon were made."
+  },
+  {
+    "id": 3,
+    "ref": "Genesis 1:6–8",
+    "text": "God set an expanse between the waters above and the waters below."
+  },
+  {
+    "id": 4,
+    "ref": "Genesis 1:9–10",
+    "text": "At God’s command the waters gathered together and dry land appeared."
+  },
+  {
+    "id": 5,
+    "ref": "Genesis 1:14–18",
+    "text": "God placed lights in the heavens to mark seasons, days and years."
+  },
+  {
+    "id": 6,
+    "ref": "Genesis 1:20–23",
+    "text": "God filled the waters with living creatures and the sky with birds."
+  },
+  {
+    "id": 7,
+    "ref": "Genesis 2:7",
+    "text": "God formed a man from dust and breathed life into his nostrils."
+  },
+  {
+    "id": 8,
+    "ref": "Genesis 2:21–22",
+    "text": "While Adam slept, God made a woman from one of his ribs."
+  },
+  {
+    "id": 9,
+    "ref": "Genesis 2:8–10",
+    "text": "A river watered the garden God planted in Eden and divided into four streams."
+  },
+  {
+    "id": 10,
+    "ref": "Genesis 3:17–19",
+    "text": "After Adam ate the fruit, God cursed the ground to yield thorns and thistles."
+  },
+  {
+    "id": 11,
+    "ref": "Genesis 3:24",
+    "text": "God stationed cherubim and a flaming sword to guard the way to the tree of life."
+  },
+  {
+    "id": 12,
+    "ref": "Genesis 5:24",
+    "text": "Enoch walked with God and then disappeared because God took him."
+  },
+  {
+    "id": 13,
+    "ref": "Genesis 7:13–16",
+    "text": "Once Noah’s family and the animals entered the ark, the Lord shut them in."
+  },
+  {
+    "id": 14,
+    "ref": "Genesis 8:1–5",
+    "text": "God sent a wind over the earth and the floodwaters began to recede."
+  },
+  {
+    "id": 15,
+    "ref": "Genesis 9:12–17",
+    "text": "God set a rainbow in the clouds as a sign of his covenant with all living things."
+  },
+  {
+    "id": 16,
+    "ref": "Genesis 11:7–9",
+    "text": "God confused the builders’ speech at Babel and scattered them across the earth."
+  },
+  {
+    "id": 17,
+    "ref": "Genesis 12:1–3",
+    "text": "God called Abram away from his homeland and promised to make him a great nation."
+  },
+  {
+    "id": 18,
+    "ref": "Genesis 12:17",
+    "text": "The Lord struck Pharaoh’s household with plagues because of Abram’s wife Sarai."
+  },
+  {
+    "id": 19,
+    "ref": "Genesis 14:14–20",
+    "text": "Abram led 318 trained men to rescue Lot, a victory Melchizedek credited to God."
+  },
+  {
+    "id": 20,
+    "ref": "Genesis 15:17–18",
+    "text": "A smoking firepot and a blazing torch passed between the pieces of Abram’s sacrifice."
+  },
+  {
+    "id": 21,
+    "ref": "Genesis 21:1–5",
+    "text": "Sarah gave birth to Isaac when Abraham was a hundred years old."
+  },
+  {
+    "id": 22,
+    "ref": "Genesis 19:24–25",
+    "text": "The Lord rained fire and sulfur from heaven on Sodom and Gomorrah."
+  },
+  {
+    "id": 23,
+    "ref": "Genesis 19:26",
+    "text": "Lot’s wife looked back as she fled and became a pillar of salt."
+  },
+  {
+    "id": 24,
+    "ref": "Genesis 21:17–19",
+    "text": "God opened Hagar’s eyes and she saw a well after her water ran out."
+  },
+  {
+    "id": 25,
+    "ref": "Genesis 22:13",
+    "text": "Abraham found a ram caught by its horns in a thicket and offered it in Isaac’s place."
+  },
+  {
+    "id": 26,
+    "ref": "Genesis 24:12–20",
+    "text": "Before Abraham’s servant finished praying, Rebekah arrived and fulfilled the sign he requested."
+  },
+  {
+    "id": 27,
+    "ref": "Genesis 28:12",
+    "text": "Jacob dreamed of angels going up and down a ladder that reached heaven."
+  },
+  {
+    "id": 28,
+    "ref": "Genesis 31:24–29",
+    "text": "God warned Laban in a dream as he pursued Jacob through the hills."
+  },
+  {
+    "id": 29,
+    "ref": "Genesis 32:24–30",
+    "text": "Jacob wrestled until dawn and received the name Israel from his opponent."
+  },
+  {
+    "id": 30,
+    "ref": "Genesis 37:9–10",
+    "text": "Joseph dreamed that the sun, moon and eleven stars bowed down to him."
+  },
+  {
+    "id": 31,
+    "ref": "Genesis 39:20–23",
+    "text": "The Lord gave Joseph such favor in prison that the keeper entrusted him with all the prisoners."
+  },
+  {
+    "id": 32,
+    "ref": "Genesis 41:25–36",
+    "text": "Joseph foretold seven years of famine from Pharaoh’s dreams of cattle and grain."
+  },
+  {
+    "id": 33,
+    "ref": "Genesis 46:2–7",
+    "text": "In a night vision, God promised to go with Jacob as he moved his family to Egypt."
+  },
+  {
+    "id": 34,
+    "ref": "Exodus 1:15–21",
+    "text": "The Hebrew midwives spared the baby boys, and God rewarded them with families of their own."
+  },
+  {
+    "id": 35,
+    "ref": "Exodus 2:3–10",
+    "text": "Pharaoh’s daughter found Moses in a basket and paid his own mother to nurse him."
+  },
+  {
+    "id": 36,
+    "ref": "Exodus 3:2–4",
+    "text": "Moses heard God call his name from a bush that burned without being consumed."
+  },
+  {
+    "id": 37,
+    "ref": "Exodus 4:2–4",
+    "text": "Moses threw down his staff and it became a snake until he caught it by the tail."
+  },
+  {
+    "id": 38,
+    "ref": "Exodus 7:20–25",
+    "text": "When Aaron struck the Nile with his staff, its water turned to blood."
+  },
+  {
+    "id": 39,
+    "ref": "Exodus 12:23–30",
+    "text": "The Lord spared the firstborn in houses marked with blood on the doorframe."
+  },
+  {
+    "id": 40,
+    "ref": "Exodus 13:21–22",
+    "text": "The Lord led Israel with a pillar of cloud by day and a pillar of fire by night."
+  },
+  {
+    "id": 41,
+    "ref": "Exodus 14:21–22",
+    "text": "A strong east wind blew all night and Israel crossed the sea on dry ground."
+  },
+  {
+    "id": 42,
+    "ref": "Exodus 14:27–28",
+    "text": "At daybreak the sea swept back over the chariots pursuing Israel."
+  },
+  {
+    "id": 43,
+    "ref": "Exodus 15:23–25",
+    "text": "Moses threw a piece of wood into the bitter water at Marah and it became sweet."
+  },
+  {
+    "id": 44,
+    "ref": "Exodus 16:14–15",
+    "text": "When the dew lifted, fine flakes lay on the ground for Israel to eat."
+  },
+  {
+    "id": 45,
+    "ref": "Exodus 16:23–26",
+    "text": "The manna kept overnight for the Sabbath stayed fresh and free of worms."
+  },
+  {
+    "id": 46,
+    "ref": "Numbers 11:31",
+    "text": "A wind from the Lord brought quail from the sea and dropped them around the camp."
+  },
+  {
+    "id": 47,
+    "ref": "Exodus 17:6",
+    "text": "Water poured out for the people when Moses struck a rock at Horeb."
+  },
+  {
+    "id": 48,
+    "ref": "Exodus 17:8–13",
+    "text": "Israel gained ground against Amalek whenever Moses held up his hands."
+  },
+  {
+    "id": 49,
+    "ref": "Exodus 19:16–19",
+    "text": "Mount Sinai shook and smoke rose like smoke from a furnace as the Lord descended."
+  },
+  {
+    "id": 50,
+    "ref": "Exodus 20:1–19",
+    "text": "The people heard God speak the commandments and begged Moses to speak to them instead."
+  },
+  {
+    "id": 51,
+    "ref": "Exodus 40:34–35",
+    "text": "The Lord’s glory filled the tabernacle so completely that Moses could not enter."
+  },
+  {
+    "id": 52,
+    "ref": "Leviticus 10:1–2",
+    "text": "Fire from the Lord consumed two of Aaron’s sons after they offered unauthorized fire."
+  },
+  {
+    "id": 53,
+    "ref": "Numbers 16:31–33",
+    "text": "The earth opened beneath the rebels in Korah’s uprising and swallowed their households."
+  },
+  {
+    "id": 54,
+    "ref": "Numbers 17:8",
+    "text": "Overnight Aaron’s staff sprouted, blossomed and bore ripe almonds."
+  },
+  {
+    "id": 55,
+    "ref": "Numbers 21:8–9",
+    "text": "People bitten by snakes lived when they looked at a bronze serpent on a pole."
+  },
+  {
+    "id": 56,
+    "ref": "Numbers 22:28",
+    "text": "Balaam’s donkey spoke and asked why he had struck her three times."
+  },
+  {
+    "id": 57,
+    "ref": "Deuteronomy 8:4",
+    "text": "For forty years in the wilderness, Israel’s clothing did not wear out."
+  },
+  {
+    "id": 58,
+    "ref": "Deuteronomy 29:5",
+    "text": "The Israelites’ sandals lasted through forty years of travel in the wilderness."
+  },
+  {
+    "id": 59,
+    "ref": "Joshua 3:15–16",
+    "text": "The Jordan stopped flowing as the priests carrying the ark stepped into the flooded river."
+  },
+  {
+    "id": 60,
+    "ref": "Joshua 3:17",
+    "text": "The priests stood with the ark on dry ground in the riverbed until all Israel crossed."
+  },
+  {
+    "id": 61,
+    "ref": "Joshua 6:20",
+    "text": "At the sound of trumpets and a great shout, the wall of Jericho fell flat."
+  },
+  {
+    "id": 62,
+    "ref": "Joshua 10:12–14",
+    "text": "At Joshua’s request the sun stood still over Gibeon and the moon over the valley of Aijalon."
+  },
+  {
+    "id": 63,
+    "ref": "Joshua 18:8–10",
+    "text": "Joshua cast lots before the Lord at Shiloh to divide the remaining land among the tribes."
+  },
+  {
+    "id": 64,
+    "ref": "Judges 13:2–5",
+    "text": "An angel told Manoah’s childless wife that her son would begin to deliver Israel."
+  },
+  {
+    "id": 65,
+    "ref": "Judges 14:5–6",
+    "text": "The Spirit of the Lord came upon Samson and he tore a lion apart with his bare hands."
+  },
+  {
+    "id": 66,
+    "ref": "Judges 6:36–40",
+    "text": "Gideon wrung a bowl of dew from a fleece while the ground around it stayed dry."
+  },
+  {
+    "id": 67,
+    "ref": "Judges 6:21",
+    "text": "Fire sprang from a rock when an angel touched Gideon’s offering with a staff."
+  },
+  {
+    "id": 68,
+    "ref": "Judges 2:16–18",
+    "text": "Whenever the Lord raised up a judge, he delivered Israel during that judge’s lifetime."
+  },
+  {
+    "id": 69,
+    "ref": "1 Samuel 5:6–12",
+    "text": "An outbreak of tumors followed the captured ark from one Philistine city to another."
+  },
+  {
+    "id": 70,
+    "ref": "1 Samuel 6:7–12",
+    "text": "Two cows that had never worn a yoke pulled the ark straight toward Beth Shemesh."
+  },
+  {
+    "id": 71,
+    "ref": "1 Samuel 7:10",
+    "text": "As Samuel offered a lamb, the Lord thundered and threw the Philistine army into confusion."
+  },
+  {
+    "id": 72,
+    "ref": "1 Samuel 3:3–10",
+    "text": "Young Samuel heard the Lord call his name and repeatedly ran to Eli."
+  },
+  {
+    "id": 73,
+    "ref": "1 Samuel 17:49–50",
+    "text": "David brought down Goliath with a single stone from his sling."
+  },
+  {
+    "id": 74,
+    "ref": "1 Samuel 23:26–28",
+    "text": "Just as Saul closed in on David, news of a Philistine raid drew him away."
+  },
+  {
+    "id": 75,
+    "ref": "1 Kings 17:1",
+    "text": "Elijah told Ahab that neither dew nor rain would fall except at his word."
+  },
+  {
+    "id": 76,
+    "ref": "1 Kings 17:4–6",
+    "text": "Ravens brought Elijah bread and meat morning and evening beside a brook."
+  },
+  {
+    "id": 77,
+    "ref": "1 Kings 17:14–16",
+    "text": "A widow’s flour and oil lasted through the drought just as Elijah promised."
+  },
+  {
+    "id": 78,
+    "ref": "1 Kings 17:20–22",
+    "text": "The widow’s dead son began to live again after Elijah stretched himself over him three times."
+  },
+  {
+    "id": 79,
+    "ref": "1 Kings 18:38",
+    "text": "Fire consumed Elijah’s offering, the stones and even the water in the trench."
+  },
+  {
+    "id": 80,
+    "ref": "1 Kings 18:41–45",
+    "text": "A cloud as small as a man’s hand appeared over the sea before heavy rain ended the drought."
+  },
+  {
+    "id": 81,
+    "ref": "1 Kings 19:5–8",
+    "text": "After an angel fed him, Elijah traveled forty days and nights to Horeb."
+  },
+  {
+    "id": 82,
+    "ref": "2 Kings 2:11",
+    "text": "A fiery chariot separated Elijah from Elisha and a whirlwind carried Elijah into heaven."
+  },
+  {
+    "id": 83,
+    "ref": "2 Kings 2:14",
+    "text": "Elisha struck the Jordan with Elijah’s cloak and the water parted for him."
+  },
+  {
+    "id": 84,
+    "ref": "2 Kings 2:19–22",
+    "text": "Elisha threw salt into a spring at Jericho and its water became wholesome."
+  },
+  {
+    "id": 85,
+    "ref": "2 Kings 2:23–24",
+    "text": "Two bears came out of the woods and mauled forty-two youths who mocked Elisha."
+  },
+  {
+    "id": 86,
+    "ref": "2 Kings 4:1–7",
+    "text": "A widow kept pouring oil from one jar until her sons ran out of empty vessels."
+  },
+  {
+    "id": 87,
+    "ref": "2 Kings 4:32–35",
+    "text": "A child in Shunem sneezed seven times and opened his eyes after Elisha prayed over him."
+  },
+  {
+    "id": 88,
+    "ref": "2 Kings 4:38–41",
+    "text": "Elisha added flour to a pot of dangerous stew and it became safe to eat."
+  },
+  {
+    "id": 89,
+    "ref": "2 Kings 4:42–44",
+    "text": "Elisha’s servant fed a hundred men with twenty barley loaves and fresh grain, with food left over."
+  },
+  {
+    "id": 90,
+    "ref": "2 Kings 5:14",
+    "text": "Naaman dipped seven times in the Jordan and his skin became like a child’s."
+  },
+  {
+    "id": 91,
+    "ref": "2 Kings 6:5–7",
+    "text": "A borrowed iron axe head floated after Elisha threw a stick into the river."
+  },
+  {
+    "id": 92,
+    "ref": "2 Kings 6:17",
+    "text": "Elisha’s servant suddenly saw the hillside filled with horses and chariots of fire."
+  },
+  {
+    "id": 93,
+    "ref": "2 Kings 13:21",
+    "text": "A dead man came to life and stood up when his body touched Elisha’s bones."
+  },
+  {
+    "id": 94,
+    "ref": "2 Kings 19:35",
+    "text": "In one night an angel struck down 185,000 men in the Assyrian camp."
+  },
+  {
+    "id": 95,
+    "ref": "2 Kings 20:5–7",
+    "text": "Hezekiah recovered after a cake of figs was laid on his boil."
+  },
+  {
+    "id": 96,
+    "ref": "2 Kings 20:9–11",
+    "text": "At Isaiah’s prayer the shadow went backward ten steps on the stairway of Ahaz."
+  },
+  {
+    "id": 97,
+    "ref": "2 Chronicles 7:1",
+    "text": "When Solomon finished praying, fire came down from heaven and consumed the sacrifices."
+  },
+  {
+    "id": 98,
+    "ref": "Daniel 3:25–27",
+    "text": "Three men emerged from a blazing furnace without even the smell of smoke on their clothes."
+  },
+  {
+    "id": 99,
+    "ref": "Daniel 4:33–36",
+    "text": "After living on grass like an ox, Nebuchadnezzar looked up to heaven and regained his reason."
+  },
+  {
+    "id": 100,
+    "ref": "Daniel 5:5",
+    "text": "During a royal feast, fingers appeared and wrote on the palace wall opposite a lampstand."
+  },
+  {
+    "id": 101,
+    "ref": "Daniel 6:22",
+    "text": "An angel shut the lions’ mouths so that Daniel spent the night unharmed."
+  },
+  {
+    "id": 102,
+    "ref": "Jonah 1:17",
+    "text": "Jonah survived three days and three nights inside a great fish."
+  },
+  {
+    "id": 103,
+    "ref": "Jonah 3:10",
+    "text": "God spared Nineveh when he saw its people turn away from evil."
+  },
+  {
+    "id": 104,
+    "ref": "Isaiah 44:28",
+    "text": "The Lord named Cyrus as the shepherd who would order Jerusalem rebuilt."
+  },
+  {
+    "id": 105,
+    "ref": "Ezra 1:1–5",
+    "text": "The Lord stirred a Persian king to send exiles home to rebuild the temple."
+  },
+  {
+    "id": 106,
+    "ref": "Ezra 6:6–15",
+    "text": "Despite opposition, the temple was finished with expenses paid from the king’s own revenues."
+  },
+  {
+    "id": 107,
+    "ref": "Esther 2:15–17",
+    "text": "Esther found favor with the king and received the royal crown in place of Vashti."
+  },
+  {
+    "id": 108,
+    "ref": "Esther 8:7–12",
+    "text": "After Esther pleaded for her people, a royal decree allowed the Jews to defend themselves."
+  },
+  {
+    "id": 109,
+    "ref": "Genesis 25:21",
+    "text": "Isaac prayed for his childless wife Rebekah and she conceived."
+  },
+  {
+    "id": 110,
+    "ref": "Exodus 4:6–7",
+    "text": "Moses put his hand inside his cloak twice, first bringing it out diseased and then restored."
+  },
+  {
+    "id": 111,
+    "ref": "Exodus 8:6",
+    "text": "When Aaron stretched out his hand over the waters, frogs covered Egypt."
+  },
+  {
+    "id": 112,
+    "ref": "Exodus 8:17",
+    "text": "Aaron struck the dust with his staff and it became biting insects on people and animals."
+  },
+  {
+    "id": 113,
+    "ref": "Exodus 8:22–24",
+    "text": "Swarms of flies invaded Egyptian homes while the land of Goshen was spared."
+  },
+  {
+    "id": 114,
+    "ref": "Exodus 9:6",
+    "text": "A plague killed Egyptian livestock while the animals belonging to Israel survived."
+  },
+  {
+    "id": 115,
+    "ref": "Exodus 9:10",
+    "text": "Moses tossed soot into the air and boils broke out on people and animals."
+  },
+  {
+    "id": 116,
+    "ref": "Exodus 9:23–26",
+    "text": "Thunder and hail battered Egypt while no hail fell in Goshen."
+  },
+  {
+    "id": 117,
+    "ref": "Exodus 10:13–15",
+    "text": "An east wind brought locusts that devoured what the hail had left behind."
+  },
+  {
+    "id": 118,
+    "ref": "Exodus 10:22–23",
+    "text": "Egypt lay in darkness for three days while the Israelites had light in their homes."
+  },
+  {
+    "id": 119,
+    "ref": "Exodus 12:29",
+    "text": "At midnight the Lord struck Egypt’s firstborn, from the palace to the prison."
+  },
+  {
+    "id": 120,
+    "ref": "Judges 16:28–30",
+    "text": "Samson prayed for strength one last time and brought down the temple on the Philistines."
+  },
+  {
+    "id": 121,
+    "ref": "2 Kings 1:10–12",
+    "text": "Fire fell from heaven twice, each time consuming a captain and his fifty men."
+  },
+  {
+    "id": 122,
+    "ref": "2 Kings 3:16–20",
+    "text": "Without wind or rain in sight, water came from Edom and filled the land for three armies."
+  },
+  {
+    "id": 123,
+    "ref": "2 Kings 5:27",
+    "text": "Gehazi left Elisha’s presence with the very disease from which Naaman had been healed."
+  }
+]

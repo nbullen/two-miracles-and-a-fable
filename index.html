@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Miracles and a Fable</title>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="icon" href="data:,">
+<body data-screen="title">
+<audio id="titleTrack" preload="auto" loop src="audio/title.wav"></audio>
+<header>
+<div class="stats">
+<span><svg viewBox="0 0 24 24"><path d="M6 3h12v4q0 8-6 8T6 7ZM6 5H2q0 6 5 6M18 5h4q0 6-5 6M12 15v5m-5 1h10"/></svg>Score <b id="score">0</b></span>
+<span><svg viewBox="0 0 24 24"><path d="M12 2c1 6-6 7-4 12q-3-2-2-6C-4 24 23 28 20 12q-1-5-8-10ZM12 21q-5-2 0-8 5 6 0 8Z"/></svg>Streak <b id="streak">0</b></span>
+</div>
+<nav>
+<button id="restart" aria-label="Restart game" title="Restart game">↻</button>
+<button id="voice" title="Narration" aria-label="Narration" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg></button>
+<button id="music" title="Music" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
+<button id="sound" title="Sound effects" aria-label="Sound effects" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+<button id="help" aria-label="How to play">?</button>
+</nav></header>
+<section id="title" class="scene">
+  <div class="crest" aria-hidden="true">✦</div>
+  <h1>Two Miracles<br><em>and a</em> <strong>Fable</strong></h1>
+  <div class="ornament">✦</div>
+  <div class="startControls"><button id="begin">Click anywhere to begin</button>
+  <button id="playTitle" hidden>♫ Play title music</button></div>
+</section>
+<section id="tutorial" class="scene" hidden>
+  <div class="ornament">✦</div>
+  <h1>How to play</h1>
+  <ol></ol>
+  <button id="skipTutorial" class="gold">Skip tutorial →</button>
+</section>
+<section id="setup" class="scene" hidden>
+  <div class="ornament">✦</div>
+  <h1>How many rounds?</h1>
+  <form id="settings">
+    <div class="stepper"><button type="button" id="minus" aria-label="Fewer rounds">−</button>
+    <input type="number" required min="1" max="29" value="10" id="count" aria-label="Number of rounds">
+    <button type="button" id="plus" aria-label="More rounds">+</button></div>
+    <div id="presets"><button type="button">3</button><button type="button">5</button><button type="button">10</button><button type="button">15</button><button type="button">20</button></div>
+    <button class="gold">Begin game →</button>
+  </form>
+  <button class="quiet" id="replay">Replay tutorial</button>
+</section>
+<main id="game" hidden>
+<div class="ornament">✦</div>
+<h1>Two Miracles <em>and a</em> <strong>Fable</strong></h1>
+<p id="prompt">Which story is the fable?</p>
+<div id="round"></div>
+<section id="cards" aria-label="Choose the fable"></section>
+<footer aria-live="polite">
+<button id="skip" class="quiet">Show all cards →</button><div id="hint">Click a card or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></div>
+<div id="feedback"></div>
+<button id="next" hidden>Next round →</button>
+</footer>
+</main>
+<dialog id="confirm"><h2>Restart game?</h2><p>Your score will reset and you can choose a new number of rounds.</p><form method="dialog"><button value="cancel">Keep playing</button> <button value="restart">Restart</button></form></dialog>
+<dialog id="rules"><h2>How to play</h2><p>Two cards describe Old Testament accounts, including acts of providence. One changes a detail or invents a story.</p><p>Pick the fable with a click or the keys 1, 2 or 3. Each correct guess earns one point. A miss resets your streak.</p><p>Select any reference after a guess to read the passage. Press Enter to continue to the next round.</p><form method="dialog"><button>Got it</button></form></dialog>
+<dialog id="reader" aria-labelledby="reference">
+  <div class="reader-head">
+    <button id="close-reader" aria-label="Close scripture" autofocus>×</button>
+    <div class="edition">✦ &nbsp; King James Version &nbsp; ✦</div>
+    <h2 id="reference"></h2>
+  </div>
+  <div id="verses" tabindex="0" role="region" aria-label="Scripture text"></div>
+  <form method="dialog"><button type="button" id="read-aloud">Read aloud</button> <button>Back to game</button></form>
+</dialog>
+<script type="module" src="game.js?v=6"></script>
+</body></html>
