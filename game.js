@@ -1,4 +1,4 @@
-import {scriptureButton} from './scripture.mjs?v=8'
+import {scriptureButton} from './scripture.mjs?v=9'
 
 import {deal} from './deck.mjs'
 const $ = selector => document.querySelector(selector)
@@ -24,38 +24,35 @@ function music(next = track) {
     track = next
   }
   track.volume = previewing || (reading && enabled($('#voice'))) || $('#reader').classList.contains('speaking') ? .095 : track === tracks.theme ? .24 : .32
-  const request = ++playRequest
-  if (!enabled($('#music')) || document.hidden) {
+  // Stay silent until the player presses Let's Play.
+  if (document.body.dataset.opening === 'gate' || !enabled($('#music')) || document.hidden) {
     track.pause()
-    $('#playTitle').hidden = true
     return
   }
-  track.play().then(() => {
-    if (request === playRequest) $('#playTitle').hidden = true
-  }).catch(error => {
-    if (request !== playRequest) return
-    if (track === tracks.title) {
-      $('#playTitle').hidden = false
-      $('#playTitle').textContent = error.name === 'NotAllowedError'
-        ? '♫ Play title music' : 'Retry title music'
-    }
-    if (error.name !== 'NotAllowedError') console.warn('Music playback failed', error)
+  track.play().catch(error => {
+    // Pausing or switching tracks while one loads is expected.
+    if (error.name !== 'AbortError') console.warn('Music playback failed', error)
   })
-}
-let playRequest = 0
-$('#playTitle').onclick = event => {
-  event.stopPropagation()
-  music()
 }
 $('#reader').addEventListener('narrationchange', () => music())
 document.addEventListener('visibilitychange', () => music())
-music()
+
+// The title opens in three steps: gate (Let's Play), intro (splash and title
+// fade), then ready (click anywhere to begin). style.css animates each step.
+const opening = step => document.body.dataset.opening === step
+function openTitle() {
+  if (!opening('gate')) return
+  document.body.dataset.opening = 'intro'
+  music()
+  setTimeout(() => document.body.dataset.opening = 'ready', 4000)
+}
+$('#play').onclick = openTitle
 
 let screen = 'title', sequence = 0
 const [miracles, fables, passages, instructions] = await Promise.all(['miracles','fables','passages','tutorial'].map(
   name => fetch(name+'.json').then(response => response.json())
 ))
-import {speak, silence, englishVoices, automaticVoice, chosenVoice, chooseVoice} from './narrator.mjs?v=8'
+import {speak, silence, englishVoices, automaticVoice, chosenVoice, chooseVoice} from './narrator.mjs?v=9'
 const sources = new Map()
 for (const [deck, cards] of Object.entries({miracles, fables, tutorial:instructions})) {
   cards.forEach(({text}, i) => sources.set(text, '/voice/'+deck+'/'+i+'.wav'))
@@ -82,17 +79,7 @@ function show(name) {
   $('#'+screen).hidden = false
   window.scrollTo(0,0)
 }
-let opening = false
 async function tutorial() {
-  if (screen === 'title' && track.currentTime < 2 && enabled($('#music'))) {
-    // Keep the opening phrase on the title screen when autoplay was blocked.
-    if (opening) return
-    opening = true
-    music()
-    $('#begin').textContent = 'Starting…'
-    await wait(Math.max(0, 2400 - track.currentTime * 1000))
-    opening = false
-  }
   show('tutorial')
   const token = sequence
   reading = true
@@ -116,7 +103,7 @@ function setup() {
 $('#skipTutorial').onclick = setup
 $('#replay').onclick = tutorial
 document.addEventListener('click', event => {
-  if (screen === 'title' && !event.target.closest('nav, dialog')) tutorial()
+  if (screen === 'title' && opening('ready') && !event.target.closest('nav, dialog')) tutorial()
 })
 const count = $('#count')
 function updateCount() {
@@ -140,10 +127,6 @@ $('#settings').onsubmit = e => {
 }
 for (const button of document.querySelectorAll('[aria-pressed]')) {
   button.onclick = () => {
-    if (button.id === 'music' && screen === 'title' && !$('#playTitle').hidden) {
-      music()
-      return
-    }
     button.setAttribute('aria-pressed', !enabled(button))
     button.title = button.ariaLabel + (enabled(button) ? ' on' : ' off')
     if (!enabled($('#sound'))) cues.forEach(cue => cue.pause())
@@ -319,7 +302,8 @@ document.addEventListener('keydown', e => {
   if (document.querySelector("dialog[open]") || e.altKey || e.metaKey || e.ctrlKey || e.repeat) return
   if (screen === 'title' && ['Enter',' '].includes(e.key) && !e.target.closest('nav')) {
     e.preventDefault()
-    tutorial()
+    if (opening('ready')) tutorial()
+    else openTitle()
   }
   if (screen !== 'game') return
   if (/^[123]$/.test(e.key)) choose(Number(e.key)-1)

@@ -5,9 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two Miracles and a Fable</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <link rel="icon" href="data:,">
-<body data-screen="title">
+<body data-screen="title" data-opening="gate">
 <audio id="titleTrack" preload="auto" loop src="audio/title.wav"></audio>
 <header>
 <div class="stats">
@@ -22,12 +22,13 @@
 <button id="options" aria-label="Options" title="Options" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 6h8m6 0h4M3 12h2m6 0h10M3 18h10m6 0h2"/><circle cx="14" cy="6" r="2.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="18" r="2.5"/></svg></button>
 <button id="help" aria-label="How to play">?</button>
 </nav></header>
+<div id="splash" aria-hidden="true"></div>
 <section id="title" class="scene">
+  <button id="play" class="gold">Let's Play!</button>
   <div class="crest" aria-hidden="true">✦</div>
   <h1>Two Miracles<br><em>and a</em> <strong>Fable</strong></h1>
   <div class="ornament">✦</div>
-  <div class="startControls"><button id="begin">Click anywhere to begin</button>
-  <button id="playTitle" hidden>♫ Play title music</button></div>
+  <button id="begin">Click anywhere to begin</button>
 </section>
 <section id="tutorial" class="scene" hidden>
   <div class="ornament">✦</div>
@@ -76,5 +77,5 @@
   <div id="verses" tabindex="0" role="region" aria-label="Scripture text"></div>
   <form method="dialog"><button type="button" id="read-aloud">Read aloud</button> <button>Back to game</button></form>
 </dialog>
-<script type="module" src="game.js?v=8"></script>
+<script type="module" src="game.js?v=9"></script>
 </body></html>

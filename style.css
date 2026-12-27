@@ -92,7 +92,7 @@ body:has(dialog[open]){overflow:hidden}
 [hidden],body:not([data-screen=game]) :is(.stats,#restart,#help){display:none!important}
 body{min-height:100dvh}
 nav{margin-left:auto;position:relative;z-index:2}
-body[data-screen=title]{cursor:pointer}
+body[data-screen=title][data-opening=ready]{cursor:pointer}
 .scene{width:min(94%,1100px);margin:auto;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:80dvh;padding-bottom:6vh;animation:deal .45s ease}
 #title h1{font-size:clamp(48px,min(13vw,16vh),170px);line-height:1.01;text-shadow:0 6px 18px #0008;margin:2vh 0}
 #title em{font-size:.52em}
@@ -135,9 +135,6 @@ body[data-screen=title]{cursor:pointer}
   #presets{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){#begin,.scene{animation:none}.card.reading{transform:none}}
-.startControls{position:relative}
-#playTitle{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:10px 20px;color:#ffe19d;background:#07143ee6;border:1px solid #e9c88088;border-radius:30px;font:600 16px system-ui}
-#playTitle:hover{background:#203565}
 
 #verses p{padding:.35em .45em;margin:.35em 0;border-radius:10px}
 #verses p[aria-current]{background:#ffe2a0;box-shadow:inset 4px 0 #bb7f21}
@@ -154,3 +151,20 @@ body[data-screen=title]{cursor:pointer}
 #optionsMenu #preview{background:var(--ink);color:var(--gold)}
 #voiceNote{font:14px/1.4 system-ui;margin:10px 0 6px}
 body[data-screen=title] dialog{cursor:default}
+
+/* Title opening: gate, intro, ready */
+#title{position:relative}
+#play{position:absolute;top:50%;left:50%;translate:-50% -50%;font-size:clamp(28px,4.5vw,52px);padding:.5em 1.3em;white-space:nowrap;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 4px #946225,0 0 55px 12px #ffd37b80}}
+body:not([data-opening=gate]) #play,[data-opening=gate] #title>:not(#play),[data-opening=intro] #begin{visibility:hidden}
+[data-opening=intro] #title>:is(.crest,h1,.ornament){animation:titleIn 2.2s .35s ease-out both}
+@keyframes titleIn{from{opacity:0;transform:scale(.94);filter:brightness(3) blur(10px)}}
+[data-opening=ready] #begin{animation:beginIn 1s ease-out,pulse 2s 1s ease-in-out infinite}
+@keyframes beginIn{from{opacity:0}}
+#splash{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0 20%,#fff3c9 45%,#ffcb57 75%,#ffb84d)}
+[data-opening=intro] #splash{animation:splash 1.8s ease-out}
+@keyframes splash{0%{opacity:0;clip-path:circle(0)}18%{opacity:1;clip-path:circle(75%)}30%{opacity:1;clip-path:circle(75%)}100%{opacity:0;clip-path:circle(75%)}}
+@media(prefers-reduced-motion:reduce){
+  #play,[data-opening=intro] #splash{animation:none}
+  [data-opening=intro] #title>:is(.crest,h1,.ornament),[data-opening=ready] #begin{animation:beginIn 1.5s ease-out}
+}
