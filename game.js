@@ -1,49 +1,29 @@
-import {scriptureButton} from './scripture.mjs?v=10'
-
+import {scriptureButton} from './scripture.mjs?v=11'
+import {unlock, preload, playMusic, playCue, stopCue, speak, silence, cardVoice} from './audio.mjs?v=11'
 import {deal} from './deck.mjs'
 const $ = selector => document.querySelector(selector)
-const tracks = Object.fromEntries(['title','tutorial','theme'].map(name => {
-  const audio = name === 'title' ? $('#titleTrack') : new Audio()
-  if (name !== 'title') {
-    audio.preload = 'none'
-    audio.src = 'audio/'+name+'.wav'
-  }
-  audio.loop = true
-  return [name,audio]
-}))
-const cues = [new Audio('audio/no.wav'), new Audio('audio/yes.wav')]
-cues.forEach(cue => cue.volume = .62)
 const enabled = button => button.getAttribute('aria-pressed') === 'true'
-let track = tracks.title
+let track = 'title'
 let reading = false
-let previewing = 0
 function music(next = track) {
-  if (next !== track) {
-    track.pause()
-    track.currentTime = 0
-    track = next
-  }
-  track.volume = previewing || (reading && enabled($('#voice'))) || $('#reader').classList.contains('speaking') ? .095 : track === tracks.theme ? .24 : .32
-  // Stay silent until the player presses Let's Play.
-  if (document.body.dataset.opening === 'gate' || !enabled($('#music')) || document.hidden) {
-    track.pause()
-    return
-  }
-  track.play().catch(error => {
-    // Pausing or switching tracks while one loads is expected.
-    if (error.name !== 'AbortError') console.warn('Music playback failed', error)
-  })
+  track = next
+  const narrating = (reading && enabled($('#voice'))) || $('#reader').classList.contains('speaking')
+  playMusic(track, !enabled($('#music')) ? 0 : narrating ? .095 : track === 'theme' ? .24 : .32)
 }
 $('#reader').addEventListener('narrationchange', () => music())
-document.addEventListener('visibilitychange', () => music())
+// Have the title music ready before the player presses Let's Play.
+preload('audio/title.m4a')
+new Image().src = 'art.png'
 
 // The title opens in three steps: gate (Let's Play), intro (splash and title
 // fade), then ready (click anywhere to begin). style.css animates each step.
 const opening = step => document.body.dataset.opening === step
 function openTitle() {
   if (!opening('gate')) return
+  unlock()
   document.body.dataset.opening = 'intro'
   music()
+  preload('audio/tutorial.m4a', cardVoice('tutorial', 0))
   setTimeout(() => document.body.dataset.opening = 'ready', 4000)
 }
 $('#play').onclick = openTitle
@@ -52,10 +32,9 @@ let screen = 'title', sequence = 0
 const [miracles, fables, passages, instructions] = await Promise.all(['miracles','fables','passages','tutorial'].map(
   name => fetch(name+'.json').then(response => response.json())
 ))
-import {speak, silence, englishVoices, automaticVoice, chosenVoice, chooseVoice} from './narrator.mjs?v=10'
 const sources = new Map()
 for (const [deck, cards] of Object.entries({miracles, fables, tutorial:instructions})) {
-  cards.forEach(({text}, i) => sources.set(text, '/voice/'+deck+'/'+i+'.wav'))
+  cards.forEach(({text}, i) => sources.set(text, cardVoice(deck, i)))
 }
 for (const {text} of instructions) {
   const li = document.createElement('li')
@@ -83,11 +62,11 @@ async function tutorial() {
   show('tutorial')
   const token = sequence
   reading = true
-  music(tracks.tutorial)
+  music('tutorial')
   for (const li of document.querySelectorAll('#tutorial li')) {
     li.classList.add('active')
     const text = li.textContent
-    const spoken = enabled($('#voice')) && await speak(text,sources.get(text))
+    const spoken = enabled($('#voice')) && await speak(sources.get(text))
     if (token !== sequence) return
     await wait(spoken ? 400 : text.split(' ').length * 330)
     if (token !== sequence) return
@@ -97,7 +76,7 @@ async function tutorial() {
 }
 function setup() {
   show('setup')
-  music(tracks.tutorial)
+  music('tutorial')
   updateCount()
 }
 $('#skipTutorial').onclick = setup
@@ -122,14 +101,14 @@ $('#settings').onsubmit = e => {
   rounds = deal(miracles, fables, count.valueAsNumber)
   index = score = streak = 0
   show('game')
-  music(tracks.theme)
+  music('theme')
   render()
 }
 for (const button of document.querySelectorAll('[aria-pressed]')) {
   button.onclick = () => {
     button.setAttribute('aria-pressed', !enabled(button))
     button.title = button.ariaLabel + (enabled(button) ? ' on' : ' off')
-    if (!enabled($('#sound'))) cues.forEach(cue => cue.pause())
+    if (!enabled($('#sound'))) stopCue()
     if (button.id === 'voice' && !enabled(button)) silence()
     music()
   }
@@ -143,63 +122,9 @@ function openDialog(dialog) {
 }
 $('#restart').onclick = () => openDialog($('#confirm'))
 $('#help').onclick = () => openDialog($('#rules'))
-
-const novelty = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/
-const regions = new Intl.DisplayNames(['en'], {type:'region'})
-function voiceGroup({name, lang}) {
-  if (novelty.test(name)) return 'Silly voices'
-  const region = lang.split(/[-_]/).find(part => /^[A-Z]{2}$/.test(part))
-  return region ? regions.of(region) : 'English'
-}
-const voiceLabel = ({name}) => name.replace(/^Microsoft /,'').replace(/ - .*$/,'').replace(/ \(English.*$/,'')
-function listVoices() {
-  const standard = automaticVoice()
-  const groups = new Map(), seen = new Set(), current = chosenVoice()
-  // List the current pick first so a duplicate entry can never displace it.
-  for (const item of [...(current ? [current] : []), ...englishVoices()]) {
-    const group = voiceGroup(item)
-    const label = voiceLabel(item)
-    if (seen.has(group+label)) continue
-    seen.add(group+label)
-    if (!groups.has(group)) groups.set(group, [])
-    groups.get(group).push(new Option(label, item.voiceURI))
-  }
-  const rank = name => name === 'Silly voices' ? 1 : 0
-  $('#narrator').replaceChildren(new Option(standard ? 'Default: ' + voiceLabel(standard) : 'Default', ''), ...[...groups]
-    .sort(([a],[b]) => rank(a) - rank(b) || a.localeCompare(b))
-    .map(([name, options]) => {
-      const group = document.createElement('optgroup')
-      group.label = name
-      group.append(...options.sort((a,b) => a.text.localeCompare(b.text)))
-      return group
-    }))
-  $('#narrator').value = current?.voiceURI ?? ''
-  $('#voiceNote').textContent = groups.size
-    ? 'Voices come from your browser and device.' : 'This browser has no English voices to choose from.'
-}
-// Browsers may load their voices after the page.
-window.speechSynthesis?.addEventListener?.('voiceschanged', listVoices)
-listVoices()
-let previews = 0
-async function preview() {
-  const id = previewing = ++previews
-  music()
-  await speak(instructions[0].text, sources.get(instructions[0].text))
-  if (previewing !== id) return
-  previewing = 0
-  music()
-}
-$('#narrator').onchange = event => {
-  chooseVoice(event.target.value)
-  preview()
-}
-$('#preview').onclick = preview
-$('#options').onclick = () => openDialog($('#optionsMenu'))
-for (const dialog of [$('#confirm'),$('#rules'),$('#optionsMenu')]) {
+for (const dialog of [$('#confirm'),$('#rules')]) {
   dialog.onclose = () => {
-    silence()
     if (dialog.returnValue === 'restart') setup()
-    else if (interrupted && screen === 'tutorial') tutorial()
     else if (interrupted) reveal()
   }
 }
@@ -231,7 +156,7 @@ async function reveal() {
     card.removeAttribute('aria-hidden')
     card.classList.add('reading')
     const text = card.querySelector('.story').textContent
-    const spoken = enabled($('#voice')) && await speak(text,sources.get(text))
+    const spoken = enabled($('#voice')) && await speak(sources.get(text))
     if (token !== sequence) return
     await wait(spoken ? 450 : 1200)
     if (token !== sequence) return
@@ -260,6 +185,10 @@ function render() {
     card.onclick = () => choose(i)
     $('#cards').append(card)
   })
+  // Fetch this round's narration now and the next round's while they play.
+  if (enabled($('#voice'))) {
+    for (const row of rounds.slice(index, index + 2)) preload(...row.map(item => sources.get(item.text)))
+  }
   reveal()
 }
 function choose(i) {
@@ -268,11 +197,7 @@ function choose(i) {
   const row = rounds[index]
   const answer = row.findIndex(item => item.source)
   const correct = i === answer
-  const cue = cues[Number(correct)]
-  if (enabled($('#sound'))) {
-    cue.currentTime = 0
-    cue.play().catch(()=>{})
-  }
+  if (enabled($('#sound'))) playCue(correct ? 'yes' : 'no')
   if (correct) {score++; streak++} else streak = 0
   stats()
   document.querySelectorAll('.card').forEach((button,j) => {

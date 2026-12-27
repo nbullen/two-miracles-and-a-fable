@@ -5,10 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two Miracles and a Fable</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
+<link rel="preload" as="image" href="night.jpg">
 <link rel="icon" href="data:,">
 <body data-screen="title" data-opening="gate">
-<audio id="titleTrack" preload="auto" loop src="audio/title.wav"></audio>
 <header>
 <div class="stats">
 <span><svg viewBox="0 0 24 24"><path d="M6 3h12v4q0 8-6 8T6 7ZM6 5H2q0 6 5 6M18 5h4q0 6-5 6M12 15v5m-5 1h10"/></svg>Score <b id="score">0</b></span>
@@ -19,7 +19,6 @@
 <button id="voice" title="Narration" aria-label="Narration" aria-pressed="true"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1" d="M4 22v-5C0 13 1 2.5 8.5 2.5c4 0 5.5 2.5 5.5 5.5l2 3.2-2 .8v1.5l-4 1.2 4 1.6v1.2q0 1.5-2 1.5h-2V22z"/><path d="M18.5 14.7h4M18 11l3-2M18 18.4l3 2"/></svg></button>
 <button id="music" title="Music" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M8 17V6l12-3v12M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
 <button id="sound" title="Sound effects" aria-label="Sound effects" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
-<button id="options" aria-label="Options" title="Options" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 6h8m6 0h4M3 12h2m6 0h10M3 18h10m6 0h2"/><circle cx="14" cy="6" r="2.5"/><circle cx="8" cy="12" r="2.5"/><circle cx="16" cy="18" r="2.5"/></svg></button>
 <button id="help" aria-label="How to play">?</button>
 </nav></header>
 <div id="splash" aria-hidden="true"></div>
@@ -62,12 +61,6 @@
 </main>
 <dialog id="confirm"><h2>Restart game?</h2><p>Your score will reset and you can choose a new number of rounds.</p><form method="dialog"><button value="cancel">Keep playing</button> <button value="restart">Restart</button></form></dialog>
 <dialog id="rules"><h2>How to play</h2><p>Two cards describe Old Testament accounts, including acts of providence. One changes a detail or invents a story.</p><p>Pick the fable with a click or the keys 1, 2 or 3. Each correct guess earns one point. A miss resets your streak.</p><p>Select any reference after a guess to read the passage. Press Enter to continue to the next round.</p><form method="dialog"><button>Got it</button></form></dialog>
-<dialog id="optionsMenu" aria-labelledby="optionsTitle"><h2 id="optionsTitle">Options</h2>
-  <label for="narrator">Narrator voice</label>
-  <select id="narrator"></select>
-  <p id="voiceNote">Voices come from your browser and device.</p>
-  <form method="dialog"><button type="button" id="preview">Hear voice</button> <button>Done</button></form>
-</dialog>
 <dialog id="reader" aria-labelledby="reference">
   <div class="reader-head">
     <button id="close-reader" aria-label="Close scripture" autofocus>×</button>
@@ -77,5 +70,5 @@
   <div id="verses" tabindex="0" role="region" aria-label="Scripture text"></div>
   <form method="dialog"><button type="button" id="read-aloud">Read aloud</button> <button>Back to game</button></form>
 </dialog>
-<script type="module" src="game.js?v=10"></script>
+<script type="module" src="game.js?v=11"></script>
 </body></html>

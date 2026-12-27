@@ -1,4 +1,4 @@
-import {speak, silence} from './narrator.mjs?v=10'
+import {speak, silence, preload, verseVoice} from './audio.mjs?v=11'
 const reader = document.querySelector('#reader')
 const verses = document.querySelector('#verses')
 document.querySelector('#close-reader').onclick = () => reader.close()
@@ -30,9 +30,9 @@ async function readPassage(ref, passage) {
   const id = ++session
   setReading(true)
   const lines = [...verses.children]
-  for (const [i, {verse, text}] of passage.entries()) {
-    const url = '/voice/scripture/' + encodeURIComponent(ref) + '/' + verse + '.wav'
-    const completed = await speak(text, url, () => {
+  for (const [i, {verse}] of passage.entries()) {
+    if (passage[i + 1]) preload(verseVoice(ref, passage[i + 1].verse))
+    const completed = await speak(verseVoice(ref, verse), () => {
       if (id !== session || !reader.open) return
       const line = lines[i]
       line.setAttribute('aria-current', 'true')
