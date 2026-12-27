@@ -147,3 +147,10 @@ body[data-screen=title]{cursor:pointer}
   #reader form button{font-size:14px;padding:11px 13px}
   #verses p{grid-template-columns:1.1em 1fr;gap:.35em}
 }
+
+#optionsMenu label{display:block;font-weight:bold;margin-bottom:8px}
+#optionsMenu select{width:100%;padding:11px 12px;border:2px solid #c89750;border-radius:10px;background:#fffdf3;color:var(--ink);font:18px system-ui}
+#optionsMenu :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#optionsMenu #preview{background:var(--ink);color:var(--gold)}
+#voiceNote{font:14px/1.4 system-ui;margin:10px 0 6px}
+body[data-screen=title] dialog{cursor:default}

@@ -1,4 +1,4 @@
-import {speak, silence} from './narrator.mjs?v=6'
+import {speak, silence} from './narrator.mjs?v=8'
 const reader = document.querySelector('#reader')
 const verses = document.querySelector('#verses')
 document.querySelector('#close-reader').onclick = () => reader.close()
