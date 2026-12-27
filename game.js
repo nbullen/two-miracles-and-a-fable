@@ -1,4 +1,4 @@
-import {scriptureButton} from './scripture.mjs?v=9'
+import {scriptureButton} from './scripture.mjs?v=10'
 
 import {deal} from './deck.mjs'
 const $ = selector => document.querySelector(selector)
@@ -52,7 +52,7 @@ let screen = 'title', sequence = 0
 const [miracles, fables, passages, instructions] = await Promise.all(['miracles','fables','passages','tutorial'].map(
   name => fetch(name+'.json').then(response => response.json())
 ))
-import {speak, silence, englishVoices, automaticVoice, chosenVoice, chooseVoice} from './narrator.mjs?v=9'
+import {speak, silence, englishVoices, automaticVoice, chosenVoice, chooseVoice} from './narrator.mjs?v=10'
 const sources = new Map()
 for (const [deck, cards] of Object.entries({miracles, fables, tutorial:instructions})) {
   cards.forEach(({text}, i) => sources.set(text, '/voice/'+deck+'/'+i+'.wav'))
